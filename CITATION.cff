@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this simulation code, synthetic dataset, or derived outputs, please cite them using the metadata below."
+title: "MGCFA-Invariance-Simulation: Masking Noninvariance Under Duplicate and Straightlining Responses"
+type: software
+authors:
+  - family-names: "Que"
+    given-names: "Zihan"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "MIT"
+repository-code: "https://github.com/Euraka22Q/MGCFA-Invariance-Simulation"
+keywords:
+  - measurement invariance
+  - MGCFA
+  - careless responding
+  - duplicate records
+  - straightlining
+  - Monte Carlo simulation
+  - lavaan
+  - R
