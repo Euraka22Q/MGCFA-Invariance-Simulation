@@ -1,0 +1,27 @@
+# R / RStudio session and cache files
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+.Rproj.user/
+*.Rproj.user
+
+# Keep the archived synthetic dataset tracked (3.82 MB)
+# If you later add other large temporary .rds files, ignore them explicitly instead of *.rds
+!data/simulated_datasets.rds
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Office / WPS temporary lock files and local drafts
+~$*
+*.tmp
+*.log
+*.bak
+
+# Prevent accidentally committing draft manuscripts containing contact details
+*.docx
+*.pdf
