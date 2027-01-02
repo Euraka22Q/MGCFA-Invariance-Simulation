@@ -2,7 +2,7 @@
 
 Companion reproducibility repository for the synthetic-data methodological study:
 
-> **Masking Noninvariance: How Duplicate and Straightlining Responses Attenuate Measurement Invariance Cutoff Sensitivity Under Localized Bias**
+> **Mixed Duplicate and Straightlining Contamination Masks Localized Measurement Noninvariance Under Fixed Fit-Index Cutoffs**
 
 This repository contains all R simulation, estimation, and visualization scripts, archived synthetic data, replication-level outputs, summary tables, and publication figures needed to reproduce the manuscript's reported results. All code and data are self-contained and strictly synthetic.
 
@@ -33,7 +33,7 @@ Applied multigroup confirmatory factor analysis (MGCFA) commonly evaluates measu
 ## Key Findings Summary
 
 * **Convergence:** All 5,400 model fits converged (`100%`). *Caveat:* Because `fit_safe()` wrapped `lavaan::cfa()` in `suppressWarnings()`, this count reflects `lavInspect(fit, "converged") == TRUE` without separately auditing warnings or inadmissible solutions (e.g., Heywood cases).
-* **Pooled Null-Baseline FPR (RQ1, *n*_reps = 200 per level):** `0.0%–0.5%` under the joint AND rule; `0.0%–3.5%` across single-index and OR rules (`0.0%–3.0%` for robust MLR indexes).
+* **Pooled Null-Baseline FPR (RQ1, *n*_reps = 200 per level):** `0.0%–0.5%` under the joint AND rule; `0.0%–3.5%` across single-index and OR rules (`0.0%–3.0%` for single-index robust MLR indexes).
 * **Localized Masking Effects (RQ2, standard MLR, *n*_reps = 100 per row):**
 
 | Condition Contrast | Contam. | Mean ΔCFI | Mean ΔRMSEA | ΔCFI Power | ΔRMSEA Power | Both (AND) | Either (OR) |
@@ -67,7 +67,7 @@ MGCFA-Invariance-Simulation/
 │   ├── simulation_design_grid.csv  # 18-row experimental design matrix (C01–C18)
 │   └── simulated_datasets.rds      # Archived list of 1,800 synthetic datasets (3.82 MB)
 ├── results/
-│   ├── replication_results.csv     # Replication-level fit indices, deltas, and cutoff flags (1,800 rows)
+│   ├── replication_results.csv     # Replication-level fit indexes, deltas, and cutoff flags (1,800 rows)
 │   ├── summary_rates.csv           # Condition-level convergence, mean deltas, and rejection rates (18 rows)
 │   └── table_apa_summary.csv       # Target-step APA summary table including FNR (18 rows)
 ├── figures/
@@ -140,7 +140,7 @@ GitHub reads `CITATION.cff` automatically for the **Cite this repository** butto
 ```bibtex
 @software{que2026mgcfa,
   author  = {Que, Zihan},
-  title   = {{MGCFA-Invariance-Simulation}: Masking Noninvariance Under Duplicate and Straightlining Responses},
+  title   = {{MGCFA-Invariance-Simulation}: Mixed Duplicate and Straightlining Contamination Masks Localized Measurement Noninvariance Under Fixed Fit-Index Cutoffs},
   year    = {2026},
   version = {1.0.0},
   url     = {[https://github.com/Euraka22Q/MGCFA-Invariance-Simulation](https://github.com/Euraka22Q/MGCFA-Invariance-Simulation)},
@@ -148,6 +148,7 @@ GitHub reads `CITATION.cff` automatically for the **Cite this repository** butto
 }
 ```
 
+---
 
 ## License
 
