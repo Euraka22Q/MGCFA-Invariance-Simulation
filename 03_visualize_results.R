@@ -125,10 +125,10 @@ p1 <- ggplot(fig1_df, aes(x = contam_pct, y = power_pct, color = criterion, shap
   )) +
   scale_shape_manual(values = c(15, 16, 17)) +
   labs(
-    title    = "Masking Effect of Careless/Duplicate Responding on MGCFA Cutoff Power",
-    subtitle = "n = 300 per group | 1 of 8 items non-invariant | 100 replications per condition | MLR estimation",
-    x        = "Contamination Proportion (Duplicates + Straightlining)",
-    y        = "Non-Invariance Detection Rate (Power, %)",
+    title    = "Detection Power Under Mixed Duplicate and Straightlining Contamination",
+    subtitle = "n = 300 per group | 1 of 8 items noninvariant | 100 replications per condition | MLR estimation",
+    x        = "Mixed Contamination Proportion (50/50 Duplicates and Straightlining)",
+    y        = "Noninvariance Detection Rate (Power, %)",
     color    = "Chen (2007) Criterion",
     shape    = "Chen (2007) Criterion"
   ) +
@@ -211,9 +211,9 @@ p2 <- ggplot(fig2_df, aes(x = contam_pct, y = mean_delta, color = cond_label, li
     "Intercept Δ = 0.40"        = "solid"
   )) +
   labs(
-    title    = "Mean Fit Index Changes Shift Toward Zero Under Contamination",
+    title    = "Mean Fit-Index Changes Shift Toward Zero Under Mixed Contamination",
     subtitle = "Dash-dot lines denote Chen (2007) cutoffs (−0.010 for ΔCFI; +0.015 for ΔRMSEA)",
-    x        = "Contamination Proportion",
+    x        = "Mixed Contamination Proportion (50/50 Duplicates and Straightlining)",
     y        = "Mean Change in Fit Index (Δ)",
     color    = "Condition",
     linetype = "Condition"
