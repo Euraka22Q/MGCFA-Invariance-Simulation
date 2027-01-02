@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this simulation code, synthetic dataset, or derived outputs, please cite them using the metadata below."
-title: "MGCFA-Invariance-Simulation: Masking Noninvariance Under Duplicate and Straightlining Responses"
+title: "Mixed Duplicate and Straightlining Contamination Masks Localized Measurement Noninvariance Under Fixed Fit-Index Cutoffs"
 type: software
 authors:
   - family-names: "Que"
