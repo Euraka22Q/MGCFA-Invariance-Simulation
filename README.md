@@ -22,19 +22,20 @@ Applied multigroup confirmatory factor analysis (MGCFA) commonly evaluates measu
 * **Baseline Item Parameters:** Non-target items (`x1–x3`, `x5–x8`) and Group 1 `x4` fixed at loading *λ* = 0.70, residual variance *θ* = 0.51, and intercept *ν* = 0.00.
 * **Experimental Grid (2 × 3 × 3 = 18 rows; 15 unique parameter sets):**
   * **Noninvariance type (item `x4`, Group 2 only):** loading (`C01–C09`, evaluated at Metric − Configural) vs. intercept (`C10–C18`, evaluated at Scalar − Metric).
-  * **Noninvariance magnitude:** `0.00` (null), `0.20` (moderate), or `0.40` (large). Under loading shifts, residual variance was rescaled via *θ*₄,G2 = 1.00 − *λ*₄,G2² (`0.51`, `0.75`, `0.91`) to hold latent total variance fixed at Var(*x*4\*) = 1.00 (residuals remained unconstrained during estimation).
+  * **Noninvariance magnitude:** `0.00` (null), `0.20` (moderate), or `0.40` (large). Under loading shifts, residual variance was rescaled via *θ*₄,G2 = 1.00 − *λ*₄,G2² (`0.51`, `0.75`, `0.91`) to hold latent total variance fixed at Var(*x*₄\*) = 1.00 (residuals remained unconstrained during estimation).
   * **Pooled mixed contamination:** `0%` (0 rows), `5%` (30 rows: 15 duplicates + 15 straightlining), or `15%` (90 rows: 45 duplicates + 45 straightlining), applied after discretization with total *N* = 600 fixed.
 * **Discretization:** Continuous latent responses discretized into 5-point Likert items via symmetric thresholds `(−∞, −1.5, −0.5, 0.5, 1.5, +∞]` (`right = TRUE`).
-* **Replications & Estimation:** *n*_reps = 100 per row (paired null rows pooled to *n*_reps = 200 per contamination level); marker-variable identification (`x1`, `x5`, `std.lv = FALSE`); MLR estimation in `lavaan` (5,400 total model fits = 18 × 100 × 3).
+* **Replications & Estimation:** *n*<sub>reps</sub> = 100 per row (paired null rows pooled to *n*<sub>reps</sub> = 200 per contamination level); marker-variable identification (`x1`, `x5`, `std.lv = FALSE`); MLR estimation in `lavaan` (5,400 total model fits = 18 × 100 × 3).
 * **Cutoffs & Rules:** Chen (2007) ΔCFI ≤ −0.010 and ΔRMSEA ≥ 0.015 evaluated singly, conjunctively (AND / `Both`), and disjunctively (OR / `Either`). ΔSRMR is stored in `results/replication_results.csv` but not benchmarked in the primary manuscript.
+
 
 ---
 
 ## Key Findings Summary
 
 * **Convergence:** All 5,400 model fits converged (`100%`). *Caveat:* Because `fit_safe()` wrapped `lavaan::cfa()` in `suppressWarnings()`, this count reflects `lavInspect(fit, "converged") == TRUE` without separately auditing warnings or inadmissible solutions (e.g., Heywood cases).
-* **Pooled Null-Baseline FPR (RQ1, *n*_reps = 200 per level):** `0.0%–0.5%` under the joint AND rule; `0.0%–3.5%` across single-index and OR rules (`0.0%–3.0%` for single-index robust MLR indexes).
-* **Localized Masking Effects (RQ2, standard MLR, *n*_reps = 100 per row):**
+* **Pooled Null-Baseline FPR (RQ1, *n*<sub>reps</sub> = 200 per level):** `0.0%–0.5%` under the joint AND rule; `0.0%–3.5%` across single-index and OR rules (`0.0%–3.0%` for single-index robust MLR indexes).
+* **Localized Masking Effects (RQ2, standard MLR, *n*<sub>reps</sub> = 100 per row):**
 
 | Condition Contrast | Contam. | Mean ΔCFI | Mean ΔRMSEA | ΔCFI Power | ΔRMSEA Power | Both (AND) | Either (OR) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -45,7 +46,7 @@ Applied multigroup confirmatory factor analysis (MGCFA) commonly evaluates measu
 
   * Under Δ*λ*₄ = −0.40 (`C07 → C09`), mean ΔCFI shrank by 51.2% (crossing −0.010 between 0% and 5%) and mean ΔRMSEA shrank by 46.5% (crossing 0.015 between 5% and 15%), while joint AND power fell from 54.0% to 18.0% (FNR rising from 46.0% to 82.0%).
   * Under Δ*ν*₄ = +0.40 (`C16 → C18`), mean ΔCFI shrank by 40.6% and mean ΔRMSEA by 24.7%, with joint AND power falling from 83.0% to 65.0%.
-  * At *n*_reps = 100, binomial Monte Carlo SE reaches up to 5.0 pp (at 50% power). The small `C14 → C15` uptick (+1.0 pp on ΔCFI, unpaired *SE*_diff = 4.3 pp; +5.0 pp on ΔRMSEA, *SE*_diff = 5.8 pp) falls within sampling variability.
+  * At *n*<sub>reps</sub> = 100, binomial Monte Carlo SE reaches up to 5.0 pp (at 50% power). The small `C14 → C15` uptick (+1.0 pp on ΔCFI, unpaired *SE*<sub>diff</sub> = 4.3 pp; +5.0 pp on ΔRMSEA, *SE*<sub>diff</sub> = 5.8 pp) falls within sampling variability.
 * **Cross-Layer Leakage (RQ3a):** Non-target rejection rates stayed within `0.0%–4.0%` across all conditions and rules (`0.0%–3.0%` for ΔCFI; `0.0%–4.0%` for ΔRMSEA; `0.0%–2.0%` for AND; `1.0%–4.0%` for OR).
 * **Standard vs. Robust MLR (RQ3b):** Across all 72 row-by-stage-by-index checks, `cfi.robust` and `rmsea.robust` differed from standard MLR indexes by at most `6.0` percentage points (overall MAD = `0.68` pp) and reproduced the same masking trajectory.
 * **Scope Note:** These results apply to balanced two-group designs (*N* = 600), compact 8-item two-factor scales without reverse-coded items, symmetric 5-category discretization, single-item bias on `x4`, pooled 50/50 contamination, and continuous MLR estimation.
@@ -143,7 +144,7 @@ GitHub reads `CITATION.cff` automatically for the **Cite this repository** butto
   title   = {{MGCFA-Invariance-Simulation}: Mixed Duplicate and Straightlining Contamination Masks Localized Measurement Noninvariance Under Fixed Fit-Index Cutoffs},
   year    = {2026},
   version = {1.0.0},
-  url     = {[https://github.com/Euraka22Q/MGCFA-Invariance-Simulation](https://github.com/Euraka22Q/MGCFA-Invariance-Simulation)},
+  url     = {https://github.com/Euraka22Q/MGCFA-Invariance-Simulation},
   note    = {R simulation scripts, synthetic datasets, summary tables, and figures (seed = 20270104)}
 }
 ```
